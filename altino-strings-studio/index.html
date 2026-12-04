@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Altino Strings Studio — DEMO</title>
+<meta name="description" content="Demo website for a string teacher and chamber musician. Trilingual EN / RU / VI.">
+<meta name="theme-color" content="#5b1f2b">
+<style>
+:root{--bur:#5b1f2b;--bur2:#7a2b3a;--gold:#b98a3e;--ivory:#fbf7ef;--paper:#f2eadb;--ink:#241c1a;--muted:#7a6e68}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--ivory);line-height:1.6;-webkit-text-size-adjust:100%}
+.serif,h1,h2,h3{font-family:Georgia,"Times New Roman","Noto Serif","DejaVu Serif",serif}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1040px,100% - 40px);margin-inline:auto}
+.demo{background:#241c1a;color:#fbf7ef;font-size:.78rem;text-align:center;padding:6px 10px}
+header.top{position:absolute;top:0;left:0;right:0;z-index:10;color:#fff}
+.hero{overflow:hidden}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:Georgia,serif;font-size:1.25rem;text-decoration:none;letter-spacing:.04em}
+.logo b{color:var(--gold)}
+.lang{display:flex;gap:2px;border:1px solid rgba(255,255,255,.5);padding:3px;border-radius:999px}
+.lang button{border:0;background:none;color:#fff;padding:6px 11px;border-radius:999px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--bur)}
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;color:#fff;background:#2b1117 url(assets/hero.jpg) 30% center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,12,20,.88) 0%,rgba(40,12,20,.55) 55%,rgba(40,12,20,.25) 100%)}
+.hero .wrap{position:relative;padding:110px 0 60px}
+.eyebrow{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:#e6c88f;margin-bottom:14px}
+h1{font-size:clamp(2.1rem,7.2vw,3.8rem);line-height:1.08;max-width:15ch;font-weight:400}
+.hero p{max-width:32em;margin:16px 0 26px;opacity:.95;font-size:1.06rem}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:4px;text-decoration:none;font-weight:700;border:1.5px solid var(--gold)}
+.btn.p{background:var(--gold);color:#2a1a08}
+.btn.s{color:#fff}
+section{padding:64px 0}
+.kicker{color:var(--gold);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px;font-weight:700}
+h2{font-size:clamp(1.6rem,4.6vw,2.4rem);font-weight:400;color:var(--bur);margin-bottom:12px;line-height:1.15}
+.lead{color:var(--muted);max-width:42em}
+.about{display:grid;gap:26px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.stat{border-top:2px solid var(--gold);padding-top:10px}
+.stat b{display:block;font-family:Georgia,serif;font-size:1.7rem;color:var(--bur)}
+.stat span{font-size:.85rem;color:var(--muted)}
+.paper{background:var(--paper)}
+.plans{display:grid;gap:16px;margin-top:26px}
+.plan{background:#fff;border:1px solid #e5d9c3;border-radius:6px;padding:24px;position:relative}
+.plan.feat{border-color:var(--bur);box-shadow:0 10px 30px rgba(91,31,43,.14)}
+.plan .tag{position:absolute;top:-11px;left:20px;background:var(--bur);color:#fff;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
+.plan h3{font-size:1.25rem;color:var(--bur);font-weight:400}
+.price{font-family:Georgia,serif;font-size:1.9rem;margin:8px 0 2px;color:var(--ink)}
+.price small{font-size:.9rem;color:var(--muted);font-family:system-ui,sans-serif}
+.plan ul{list-style:none;margin-top:10px}
+.plan li{padding:5px 0 5px 22px;position:relative;font-size:.95rem}
+.plan li:before{content:"♪";position:absolute;left:0;color:var(--gold)}
+.rep{columns:1;gap:30px;margin-top:20px}
+.rep li{list-style:none;padding:9px 0;border-bottom:1px solid #e5d9c3;break-inside:avoid}
+.rep i{color:var(--muted);font-style:normal;font-size:.9rem}
+details{border-bottom:1px solid #e5d9c3;padding:14px 0}
+summary{cursor:pointer;font-weight:700;color:var(--bur);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--gold);font-size:1.3rem;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin-top:8px;color:var(--muted)}
+.contact{background:var(--bur);color:#fff}
+.contact h2{color:#fff}.contact .lead{color:#e8cfd3}
+.cbtns{display:grid;gap:12px;margin-top:22px}
+.cbtn{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 20px;border:1px solid rgba(255,255,255,.35);border-radius:6px;text-decoration:none;font-weight:700}
+.cbtn span{font-weight:400;opacity:.8}
+footer{padding:22px 0 30px;text-align:center;font-size:.82rem;color:var(--muted)}
+@media(min-width:760px){.about{grid-template-columns:1.2fr 1fr;align-items:start}.plans{grid-template-columns:repeat(3,1fr)}.rep{columns:2}.cbtns{grid-template-columns:repeat(3,1fr)}section{padding:92px 0}}
+</style>
+</head>
+<body>
+<div class="demo" data-i18n="demo"></div>
+
+<main id="top">
+<section class="hero"><header class="top"><div class="wrap"><a class="logo" href="#top">Altino <b>Strings</b></a>
+ <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ru">RU</button><button data-l="vi">VI</button></div></div></header><div class="wrap">
+ <div class="eyebrow" data-i18n="eyebrow"></div>
+ <h1 data-i18n="h1"></h1>
+ <p data-i18n="hero_p"></p>
+ <div class="btns"><a class="btn p" href="#lessons" data-i18n="cta1"></a><a class="btn s" href="#contact" data-i18n="cta2"></a></div>
+</div></section>
+
+<section><div class="wrap about">
+ <div><div class="kicker" data-i18n="about_k"></div><h2 data-i18n="about_h"></h2><p class="lead" data-i18n="about_p"></p>
+  <div class="stats"><div class="stat"><b>15+</b><span data-i18n="s1"></span></div><div class="stat"><b>3</b><span data-i18n="s2"></span></div><div class="stat"><b>4–70</b><span data-i18n="s3"></span></div></div></div>
+ <div><div class="kicker" data-i18n="rep_k"></div><ul class="rep">
+  <li>J. S. Bach <i data-i18n="r1"></i></li><li>Telemann <i data-i18n="r2"></i></li><li>Bruch <i data-i18n="r3"></i></li><li>Mozart <i data-i18n="r4"></i></li><li>Pachelbel · Vivaldi <i data-i18n="r5"></i></li><li data-i18n="r6"></li></ul></div>
+</div></section>
+
+<section class="paper" id="lessons"><div class="wrap">
+ <div class="kicker" data-i18n="les_k"></div><h2 data-i18n="les_h"></h2><p class="lead" data-i18n="les_p"></p>
+ <div class="plans">
+  <div class="plan"><h3 data-i18n="p1_h"></h3><div class="price">300.000 ₫ <small>≈ $12</small></div><ul><li data-i18n="p1_a"></li><li data-i18n="p1_b"></li><li data-i18n="p1_c"></li></ul></div>
+  <div class="plan feat"><span class="tag" data-i18n="popular"></span><h3 data-i18n="p2_h"></h3><div class="price">1.800.000 ₫ <small>≈ $70 / <span data-i18n="month"></span></small></div><ul><li data-i18n="p2_a"></li><li data-i18n="p2_b"></li><li data-i18n="p2_c"></li></ul></div>
+  <div class="plan"><h3 data-i18n="p3_h"></h3><div class="price"><span data-i18n="from"></span> 4.000.000 ₫ <small>≈ $155</small></div><ul><li data-i18n="p3_a"></li><li data-i18n="p3_b"></li><li data-i18n="p3_c"></li></ul></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="kicker">FAQ</div><h2 data-i18n="faq_h"></h2>
+ <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+ <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+ <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+ <h2 data-i18n="ct_h"></h2><p class="lead" data-i18n="ct_p"></p>
+ <div class="cbtns">
+  <a class="cbtn" href="https://zalo.me/0000000000">Zalo <span>0xx xxx xxxx</span></a>
+  <a class="cbtn" href="https://t.me/username">Telegram <span>@altino_demo</span></a>
+  <a class="cbtn" href="mailto:hello@example.com">Email <span>hello@example.com</span></a>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap" data-i18n="foot"></div></footer>
+
+<script>
+const T={
+en:{demo:"This is a demo website — name, prices and contacts are placeholders.",eyebrow:"Strings · Chamber music · Lessons",h1:"Strings for learning, weddings and quiet evenings",hero_p:"Violin and viola lessons for children and adults, and a small string quartet for events. Lessons in English, Russian or Vietnamese.",cta1:"See lessons & prices",cta2:"Write to me",about_k:"About",about_h:"A professional orchestra player who loves teaching",about_p:"Sample text: I play in a symphony orchestra and teach privately. Lessons are calm, structured and in your language. We build technique, ear and joy in playing.",s1:"years on stage",s2:"languages",s3:"ages",rep_k:"Repertoire",r1:"· suites, minuets",r2:"· concertos",r3:"· Romance",r4:"· serenades",r5:"· classics for events",r6:"+ film and pop arrangements on request",les_k:"Lessons",les_h:"Lessons & ensembles",les_p:"Individual or in small groups, at your place, in the studio or online.",p1_h:"Trial lesson",p1_a:"45 minutes",p1_b:"Assessment and a learning plan",p1_c:"Instrument rental advice",popular:"Most popular",month:"month",p2_h:"Monthly course",p2_a:"4 lessons × 45 min",p2_b:"Homework and sheet music included",p2_c:"Chat support between lessons",from:"from",p3_h:"Quartet for events",p3_a:"Weddings, dinners, openings",p3_b:"Up to 60 minutes of music",p3_c:"Your playlist, our arrangement",faq_h:"Questions",q1:"I have never played. Can I start as an adult?",a1:"Yes. Adults often progress quickly because they practise with purpose. We start with posture, bow hold and simple tunes.",q2:"Do I need to buy an instrument?",a2:"Not at first. I will help you choose or rent a decent beginner instrument.",q3:"Can you play my favourite song at the event?",a3:"Usually yes: send the song 2 weeks before and I will arrange it for strings.",ct_h:"Let's talk",ct_p:"Send a short message: your level, age and the days that suit you. I reply within a day.",foot:"© Demo · Sample design, AI-assisted and human-reviewed. Photo is AI-generated."},
+ru:{demo:"Это демонстрационный сайт — имя, цены и контакты условные.",eyebrow:"Струнные · Камерная музыка · Уроки",h1:"Струнные для учёбы, свадеб и тихих вечеров",hero_p:"Уроки скрипки и альта для детей и взрослых, небольшой струнный квартет для мероприятий. Занятия на русском, английском или вьетнамском.",cta1:"Уроки и цены",cta2:"Написать мне",about_k:"Обо мне",about_h:"Оркестровый музыкант, который любит преподавать",about_p:"Пример текста: играю в симфоническом оркестре и веду частные уроки. Занятия спокойные, структурные и на вашем языке. Растим технику, слух и радость от игры.",s1:"лет на сцене",s2:"языка",s3:"возраст учеников",rep_k:"Репертуар",r1:"· сюиты, менуэты",r2:"· концерты",r3:"· Романс",r4:"· серенады",r5:"· классика для мероприятий",r6:"+ обработки из кино и поп-музыки по запросу",les_k:"Уроки",les_h:"Уроки и ансамбли",les_p:"Индивидуально или в малых группах: у вас, в студии или онлайн.",p1_h:"Пробный урок",p1_a:"45 минут",p1_b:"Оценка уровня и план обучения",p1_c:"Совет по аренде инструмента",popular:"Выбирают чаще",month:"мес.",p2_h:"Курс на месяц",p2_a:"4 урока по 45 минут",p2_b:"Домашние задания и ноты включены",p2_c:"Поддержка в чате между уроками",from:"от",p3_h:"Квартет на мероприятие",p3_a:"Свадьбы, ужины, открытия",p3_b:"До 60 минут музыки",p3_c:"Ваш плейлист, наша аранжировка",faq_h:"Вопросы",q1:"Я никогда не играл. Можно начать взрослым?",a1:"Да. Взрослые часто идут быстро, потому что занимаются осознанно. Начинаем с посадки, постановки смычка и простых мелодий.",q2:"Нужно сразу покупать инструмент?",a2:"Нет. Помогу выбрать или арендовать хороший начальный инструмент.",q3:"Сыграете мою любимую песню на мероприятии?",a3:"Обычно да: пришлите песню за 2 недели, и я сделаю аранжировку для струнных.",ct_h:"Давайте поговорим",ct_p:"Напишите коротко: уровень, возраст и удобные дни. Отвечаю в течение суток.",foot:"© Демо · Пример дизайна, сделан с помощью ИИ и проверен человеком. Фото сгенерировано ИИ."},
+vi:{demo:"Đây là website mẫu (demo) — tên, giá và liên hệ chỉ là giả định.",eyebrow:"Đàn dây · Nhạc thính phòng · Học đàn",h1:"Đàn dây cho học tập, đám cưới và những buổi tối yên tĩnh",hero_p:"Dạy violin và viola cho trẻ em và người lớn, cùng nhóm tứ tấu dây nhỏ cho sự kiện. Dạy bằng tiếng Việt, tiếng Anh hoặc tiếng Nga.",cta1:"Xem học phí",cta2:"Nhắn cho tôi",about_k:"Giới thiệu",about_h:"Nghệ sĩ dàn nhạc yêu thích việc giảng dạy",about_p:"Nội dung mẫu: tôi chơi trong dàn nhạc giao hưởng và dạy kèm riêng. Buổi học nhẹ nhàng, có lộ trình và bằng ngôn ngữ của bạn. Cùng rèn kỹ thuật, thính giác và niềm vui chơi đàn.",s1:"năm trên sân khấu",s2:"ngôn ngữ",s3:"độ tuổi",rep_k:"Tiết mục",r1:"· tổ khúc, minuet",r2:"· concerto",r3:"· Romance",r4:"· serenade",r5:"· nhạc cổ điển cho sự kiện",r6:"+ phối khí nhạc phim và nhạc pop theo yêu cầu",les_k:"Khóa học",les_h:"Học đàn & hòa tấu",les_p:"Học 1–1 hoặc nhóm nhỏ, tại nhà bạn, tại studio hoặc online.",p1_h:"Buổi học thử",p1_a:"45 phút",p1_b:"Đánh giá trình độ và lộ trình",p1_c:"Tư vấn thuê đàn",popular:"Phổ biến nhất",month:"tháng",p2_h:"Khóa theo tháng",p2_a:"4 buổi × 45 phút",p2_b:"Bài tập và bản nhạc đã gồm",p2_c:"Hỗ trợ qua chat giữa các buổi",from:"từ",p3_h:"Tứ tấu cho sự kiện",p3_a:"Đám cưới, tiệc tối, khai trương",p3_b:"Tối đa 60 phút biểu diễn",p3_c:"Playlist của bạn, phối khí của chúng tôi",faq_h:"Câu hỏi thường gặp",q1:"Tôi chưa từng chơi đàn, người lớn bắt đầu được không?",a1:"Được. Người lớn thường tiến bộ nhanh vì luyện tập có mục tiêu. Ta bắt đầu từ tư thế, cách cầm vĩ và những giai điệu đơn giản.",q2:"Có cần mua đàn ngay không?",a2:"Chưa cần. Tôi sẽ giúp bạn chọn hoặc thuê một cây đàn tập tốt.",q3:"Có chơi bài hát yêu thích của tôi trong sự kiện không?",a3:"Thường là có: gửi bài hát trước 2 tuần, tôi sẽ phối cho đàn dây.",ct_h:"Trò chuyện nhé",ct_p:"Nhắn ngắn gọn: trình độ, độ tuổi và ngày tiện cho bạn. Tôi trả lời trong ngày.",foot:"© Demo · Thiết kế mẫu, hỗ trợ bởi AI và được người kiểm tra. Ảnh do AI tạo."}
+};
+function setLang(l){
+ if(!T[l])l="en";
+ document.documentElement.lang=l;
+ document.querySelectorAll("[data-i18n]").forEach(e=>{const v=T[l][e.dataset.i18n];if(v!==undefined)e.textContent=v});
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+ try{localStorage.setItem("lang-as",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
+const h=location.hash.slice(1);let saved=null;try{saved=localStorage.getItem("lang-as")}catch(e){}
+setLang(T[h]?h:(saved||"en"));
+</script>
+</body>
+</html>

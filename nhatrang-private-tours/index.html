@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nha Trang Private Tours — DEMO</title>
+<meta name="description" content="Demo website for a Russian-speaking tour service in Vietnam. RU / EN / VI.">
+<meta name="theme-color" content="#0a5c7a">
+<style>
+:root{--sea:#0a5c7a;--sea2:#0f87ad;--aqua:#e6f6fa;--coral:#ff6b4a;--ink:#10272f;--muted:#5b747d;--sand:#fff8ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}a{color:inherit}
+.wrap{width:min(1080px,100% - 36px);margin-inline:auto}
+.demo{background:var(--ink);color:#fff;font-size:.78rem;text-align:center;padding:6px 10px}
+header.top{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 0 #e3eef1}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-weight:800;text-decoration:none;color:var(--sea);font-size:1.05rem;display:flex;gap:8px;align-items:center}
+.logo i{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,var(--sea2),var(--sea));display:inline-block;position:relative}
+.logo i:after{content:"";position:absolute;left:5px;right:5px;bottom:6px;height:5px;border-radius:0 0 8px 8px;background:#fff}
+.lang{display:flex;gap:3px;background:var(--aqua);padding:3px;border-radius:10px}
+.lang button{border:0;background:none;padding:6px 11px;border-radius:8px;font:inherit;font-size:.82rem;font-weight:700;color:var(--muted);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--sea);color:#fff}
+.hero{position:relative;color:#fff;background:#0a5c7a url(assets/hero.jpg) center/cover;min-height:74vh;display:flex;align-items:flex-end}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,45,60,.25),rgba(5,45,60,.8))}
+.hero .wrap{position:relative;padding:70px 0 40px}
+.pill{display:inline-block;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:99px;font-size:.85rem;margin-bottom:14px}
+h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.07;max-width:15ch;font-weight:800}
+.hero p{max-width:32em;margin:14px 0 22px;font-size:1.06rem}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{min-height:50px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+.btn.p{background:var(--coral);color:#fff}.btn.s{background:#fff;color:var(--sea)}
+section{padding:56px 0}
+h2{font-size:clamp(1.5rem,4.6vw,2.2rem);color:var(--sea);margin-bottom:8px;line-height:1.15}
+.lead{color:var(--muted);max-width:40em;margin-bottom:26px}
+.tours{display:grid;gap:16px}
+.tour{border:1px solid #d9eaf0;border-radius:18px;padding:22px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.tour .em{font-size:2rem}
+.tour h3{font-size:1.15rem;color:var(--sea)}
+.tour ul{list-style:none;color:var(--muted);font-size:.95rem}
+.tour li{padding:3px 0 3px 20px;position:relative}
+.tour li:before{content:"✓";position:absolute;left:0;color:var(--sea2);font-weight:800}
+.tour .pr{margin-top:auto;padding-top:10px;font-size:1.5rem;font-weight:800}
+.tour .pr small{font-size:.85rem;color:var(--muted);font-weight:500}
+.aq{background:var(--aqua)}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{background:#fff;border-radius:16px;padding:20px 20px 20px 66px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:1.02rem;color:var(--sea)}
+details{border-bottom:1px solid #e3eef1;padding:14px 0}
+summary{font-weight:700;color:var(--sea);cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--coral);font-size:1.3rem;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);margin-top:8px}
+.book{background:var(--sea);color:#fff}
+.book h2{color:#fff}.book .lead{color:#cde8f0}
+.msg{display:grid;gap:12px}
+.msg a{min-height:58px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:space-between;padding:0 20px;text-decoration:none;font-weight:700}
+.msg a span{font-weight:400;opacity:.85}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:22px 0 92px}
+.fab{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30}
+.fab a{display:flex;justify-content:center;align-items:center;min-height:54px;border-radius:14px;background:var(--coral);color:#fff;text-decoration:none;font-weight:800;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+@media(min-width:760px){.tours,.steps{grid-template-columns:repeat(3,1fr)}.msg{grid-template-columns:repeat(3,1fr)}.fab{left:auto;width:240px;right:20px}section{padding:84px 0}}
+</style>
+</head>
+<body>
+<div class="demo" data-i18n="demo"></div>
+<header class="top"><div class="wrap"><a class="logo" href="#top"><i></i>Nha Trang Private</a>
+<div class="lang" role="group" aria-label="Language"><button data-l="ru">RU</button><button data-l="en">EN</button><button data-l="vi">VI</button></div></div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+ <span class="pill" data-i18n="pill"></span>
+ <h1 data-i18n="h1"></h1><p data-i18n="hero_p"></p>
+ <div class="btns"><a class="btn p" href="#book" data-i18n="cta1"></a><a class="btn s" href="#tours" data-i18n="cta2"></a></div>
+</div></section>
+
+<section id="tours"><div class="wrap">
+ <h2 data-i18n="t_h"></h2><p class="lead" data-i18n="t_p"></p>
+ <div class="tours">
+  <div class="tour"><div class="em">🏝️</div><h3 data-i18n="t1_h"></h3><ul><li data-i18n="t1_a"></li><li data-i18n="t1_b"></li><li data-i18n="t1_c"></li></ul><div class="pr">650.000 ₫ <small>≈ $25 / <span data-i18n="pp"></span></small></div></div>
+  <div class="tour"><div class="em">🛕</div><h3 data-i18n="t2_h"></h3><ul><li data-i18n="t2_a"></li><li data-i18n="t2_b"></li><li data-i18n="t2_c"></li></ul><div class="pr">750.000 ₫ <small>≈ $29 / <span data-i18n="pp"></span></small></div></div>
+  <div class="tour"><div class="em">🚐</div><h3 data-i18n="t3_h"></h3><ul><li data-i18n="t3_a"></li><li data-i18n="t3_b"></li><li data-i18n="t3_c"></li></ul><div class="pr">450.000 ₫ <small>≈ $17 / <span data-i18n="car"></span></small></div></div>
+ </div>
+</div></section>
+
+<section class="aq"><div class="wrap">
+ <h2 data-i18n="how_h"></h2><p class="lead" data-i18n="how_p"></p>
+ <div class="steps">
+  <div class="step"><h3 data-i18n="s1_h"></h3><p data-i18n="s1_p"></p></div>
+  <div class="step"><h3 data-i18n="s2_h"></h3><p data-i18n="s2_p"></p></div>
+  <div class="step"><h3 data-i18n="s3_h"></h3><p data-i18n="s3_p"></p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2 data-i18n="faq_h"></h2>
+ <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+ <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+ <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+ <details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details>
+</div></section>
+
+<section class="book" id="book"><div class="wrap">
+ <h2 data-i18n="b_h"></h2><p class="lead" data-i18n="b_p"></p>
+ <div class="msg">
+  <a href="https://t.me/username">Telegram <span>@nhatrang_demo</span></a>
+  <a href="https://wa.me/84000000000">WhatsApp <span>+84 000 000 000</span></a>
+  <a href="https://zalo.me/0000000000">Zalo <span>0xx xxx xxxx</span></a>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap" data-i18n="foot"></div></footer>
+<div class="fab"><a href="#book" data-i18n="fab"></a></div>
+<script>
+const T={
+ru:{demo:"Это демонстрационный сайт — название, цены и контакты условные.",pill:"Нячанг · на русском",h1:"Нячанг без суеты: экскурсии на русском",hero_p:"Небольшие группы и индивидуальные поездки. Заказ в мессенджере, цена в донгах и долларах заранее, без скрытых доплат.",cta1:"Забронировать",cta2:"Смотреть туры",t_h:"Популярные поездки",t_p:"Цены — ориентир для демонстрации. Точную стоимость подтверждаем перед бронью.",t1_h:"4 острова на лодке",t1_a:"Снорклинг и обед на борту",t1_b:"Трансфер из отеля",t1_c:"Группа до 12 человек",pp:"чел.",t2_h:"Башни По Нагар и грязевые ванны",t2_a:"Храмовый комплекс и гид",t2_b:"Термальные грязевые ванны",t2_c:"Возврат в отель к 16:00",t3_h:"Трансфер из аэропорта Камрань",t3_a:"Встреча с табличкой",t3_b:"Фиксированная цена за машину",t3_c:"Детское кресло по запросу",car:"авто",how_h:"Как это работает",how_p:"Три шага, без предоплаты на сайте.",s1_h:"Напишите нам",s1_p:"Дата, число людей и отель — в Telegram, WhatsApp или Zalo.",s2_h:"Подтверждаем",s2_p:"В течение часа присылаем программу, цену и время подачи.",s3_h:"Едем",s3_p:"Оплата в донгах или по договорённости. Отмена за 24 часа бесплатна.",faq_h:"Частые вопросы",q1:"Можно с детьми?",a1:"Да, на большинство поездок. Детское кресло для трансфера — по запросу.",q2:"Что если погода плохая?",a2:"Если выход лодок отменён, переносим на другой день или возвращаем оплату.",q3:"Говорите на русском?",a3:"Да, а также на английском и вьетнамском.",q4:"Как платить?",a4:"Наличными в донгах или переводом на вьетнамский банковский счёт. Банковские реквизиты пришлём в мессенджере.",b_h:"Забронировать поездку",b_p:"Напишите в удобный мессенджер. Отвечаем с 07:00 до 21:00.",foot:"© Демо · Пример дизайна, сделан с помощью ИИ и проверен человеком. Фото сгенерировано ИИ.",fab:"Забронировать"},
+en:{demo:"This is a demo website — name, prices and contacts are placeholders.",pill:"Nha Trang · Russian, English, Vietnamese",h1:"Nha Trang without the rush: private tours",hero_p:"Small groups and private trips. Book by chat, see the price in VND and USD up front, no hidden extras.",cta1:"Book a trip",cta2:"See tours",t_h:"Popular trips",t_p:"Prices are examples for this demo. We confirm the exact cost before you book.",t1_h:"4-island boat trip",t1_a:"Snorkelling and lunch on board",t1_b:"Hotel pick-up",t1_c:"Groups of up to 12",pp:"person",t2_h:"Po Nagar Towers & mud baths",t2_a:"Temple complex with a guide",t2_b:"Thermal mud baths",t2_c:"Back at your hotel by 4 pm",t3_h:"Cam Ranh airport transfer",t3_a:"Meet & greet with a name sign",t3_b:"Fixed price per car",t3_c:"Child seat on request",car:"car",how_h:"How it works",how_p:"Three steps, no prepayment on this site.",s1_h:"Message us",s1_p:"Date, number of people and hotel — on Telegram, WhatsApp or Zalo.",s2_h:"We confirm",s2_p:"Within an hour we send the plan, price and pick-up time.",s3_h:"Go",s3_p:"Pay in VND or as agreed. Free cancellation up to 24 hours before.",faq_h:"FAQ",q1:"Is it OK with kids?",a1:"Yes, for most trips. A child seat for transfers is available on request.",q2:"What if the weather is bad?",a2:"If boats are cancelled we move you to another day or refund.",q3:"Do you speak English?",a3:"Yes, plus Russian and Vietnamese.",q4:"How do I pay?",a4:"Cash in VND or a transfer to a Vietnamese bank account. We send bank details in chat.",b_h:"Book a trip",b_p:"Message us on your favourite app. We reply 07:00 – 21:00.",foot:"© Demo · Sample design, AI-assisted and human-reviewed. Photo is AI-generated.",fab:"Book now"},
+vi:{demo:"Đây là website mẫu (demo) — tên, giá và liên hệ chỉ là giả định.",pill:"Nha Trang · Tiếng Nga, Anh, Việt",h1:"Nha Trang thong thả: tour riêng cho bạn",hero_p:"Nhóm nhỏ và chuyến đi riêng. Đặt qua chat, giá VND và USD rõ ràng từ đầu, không phụ phí ẩn.",cta1:"Đặt tour",cta2:"Xem tour",t_h:"Tour phổ biến",t_p:"Giá chỉ là ví dụ cho bản demo. Chúng tôi xác nhận giá chính xác trước khi đặt.",t1_h:"Tour 4 đảo bằng thuyền",t1_a:"Lặn ngắm san hô, ăn trưa trên thuyền",t1_b:"Đón tại khách sạn",t1_c:"Nhóm tối đa 12 người",pp:"người",t2_h:"Tháp Bà Ponagar & tắm bùn",t2_a:"Quần thể đền tháp có hướng dẫn viên",t2_b:"Tắm bùn khoáng nóng",t2_c:"Về khách sạn trước 16:00",t3_h:"Đưa đón sân bay Cam Ranh",t3_a:"Đón bằng bảng tên",t3_b:"Giá cố định theo xe",t3_c:"Ghế trẻ em theo yêu cầu",car:"xe",how_h:"Quy trình",how_p:"Ba bước, không cần trả trước trên website.",s1_h:"Nhắn cho chúng tôi",s1_p:"Ngày đi, số người và khách sạn — qua Telegram, WhatsApp hoặc Zalo.",s2_h:"Xác nhận",s2_p:"Trong vòng một giờ chúng tôi gửi lịch trình, giá và giờ đón.",s3_h:"Khởi hành",s3_p:"Thanh toán bằng VND hoặc theo thỏa thuận. Hủy miễn phí trước 24 giờ.",faq_h:"Câu hỏi thường gặp",q1:"Đi cùng trẻ em được không?",a1:"Được, với hầu hết các tour. Ghế trẻ em cho xe đưa đón có thể đặt trước.",q2:"Nếu thời tiết xấu thì sao?",a2:"Nếu thuyền bị hủy, chúng tôi dời sang ngày khác hoặc hoàn tiền.",q3:"Bên bạn nói được tiếng Anh không?",a3:"Có, ngoài ra còn tiếng Nga và tiếng Việt.",q4:"Thanh toán thế nào?",a4:"Tiền mặt VND hoặc chuyển khoản vào tài khoản ngân hàng Việt Nam. Thông tin tài khoản gửi qua chat.",b_h:"Đặt tour",b_p:"Nhắn qua ứng dụng bạn thích. Chúng tôi trả lời 07:00 – 21:00.",foot:"© Demo · Thiết kế mẫu, hỗ trợ bởi AI và được người kiểm tra. Ảnh do AI tạo.",fab:"Đặt ngay"}
+};
+function setLang(l){
+ if(!T[l])l="ru";
+ document.documentElement.lang=l;
+ document.querySelectorAll("[data-i18n]").forEach(e=>{const v=T[l][e.dataset.i18n];if(v!==undefined)e.textContent=v});
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+ try{localStorage.setItem("lang-nt",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
+const h=location.hash.slice(1);let saved=null;try{saved=localStorage.getItem("lang-nt")}catch(e){}
+setLang(T[h]?h:(saved||"ru"));
+</script>
+</body>
+</html>

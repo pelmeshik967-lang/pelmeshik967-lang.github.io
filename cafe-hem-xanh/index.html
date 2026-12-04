@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hẻm Xanh Coffee — DEMO</title>
+<meta name="description" content="Demo website for a small Vietnamese café. Trilingual VI / EN / RU.">
+<meta name="theme-color" content="#1f4d3a">
+<style>
+:root{--g:#1f4d3a;--g2:#2d6a50;--cream:#f7f1e5;--sand:#eadfc8;--terra:#c8643b;--ink:#26231f;--muted:#6d665b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+header.top{position:sticky;top:0;z-index:20;background:rgba(247,241,229,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--sand)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:800;letter-spacing:.02em;color:var(--g);text-decoration:none;display:flex;align-items:center;gap:8px;font-size:1.1rem}
+.logo i{width:26px;height:26px;border-radius:50% 50% 50% 8px;background:var(--g);display:inline-block;position:relative}
+.logo i:after{content:"";position:absolute;inset:7px 8px 7px 7px;background:var(--cream);border-radius:50% 50% 50% 4px;transform:rotate(-20deg)}
+nav.links{display:none;gap:22px;font-size:.95rem}
+nav.links a{text-decoration:none;color:var(--muted);font-weight:600}
+nav.links a:hover{color:var(--g)}
+.lang{display:flex;gap:4px;background:var(--sand);padding:3px;border-radius:999px}
+.lang button{border:0;background:none;padding:6px 11px;border-radius:999px;font:inherit;font-size:.82rem;font-weight:700;color:var(--muted);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--g);color:#fff}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;background:#18382b url(assets/hero.jpg) center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,35,26,.15) 0%,rgba(15,35,26,.78) 100%)}
+.hero .wrap{position:relative;padding:90px 0 44px}
+.badge{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--terra);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.08;max-width:14ch;font-weight:800}
+.hero p{max-width:34em;margin:14px 0 24px;font-size:1.08rem;opacity:.95}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:14px;font-weight:700;text-decoration:none;border:2px solid transparent}
+.btn.p{background:var(--terra);color:#fff}
+.btn.s{border-color:#fff;color:#fff}
+section{padding:60px 0}
+h2{font-size:clamp(1.5rem,4.5vw,2.2rem);color:var(--g);margin-bottom:10px;line-height:1.15}
+.lead{color:var(--muted);max-width:40em;margin-bottom:28px}
+.cards{display:grid;gap:16px;grid-template-columns:1fr}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 2px 0 var(--sand)}
+.card .ic{font-size:1.7rem;margin-bottom:8px}
+.card h3{font-size:1.1rem;margin-bottom:4px;color:var(--g)}
+.menu{background:#fff}
+.menucols{display:grid;gap:30px;grid-template-columns:1fr}
+.menucols h3{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:10px}
+.item{display:flex;align-items:baseline;gap:8px;padding:9px 0}
+.item b{font-weight:700}
+.item span.dots{flex:1;border-bottom:2px dotted var(--sand);transform:translateY(-4px)}
+.item em{font-style:normal;font-weight:800;color:var(--g)}
+.item small{display:block;color:var(--muted);font-weight:400;font-size:.85rem}
+.story{display:grid;gap:24px}
+.visit{background:var(--g);color:#fff}
+.visit h2{color:#fff}
+.visit .lead{color:#cfe3d8}
+.vgrid{display:grid;gap:14px;grid-template-columns:1fr}
+.vbox{background:rgba(255,255,255,.09);border-radius:16px;padding:18px}
+.vbox h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
+.vbox p{font-size:1.05rem}
+footer{padding:26px 0 90px;color:var(--muted);font-size:.85rem;text-align:center}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:10px}
+.fab a{min-height:52px;padding:0 20px;border-radius:999px;background:var(--terra);color:#fff;font-weight:800;text-decoration:none;display:flex;align-items:center;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.demo{background:#26231f;color:#f7f1e5;font-size:.78rem;text-align:center;padding:6px 10px}
+@media(min-width:760px){nav.links{display:flex}.cards{grid-template-columns:repeat(3,1fr)}.menucols{grid-template-columns:1fr 1fr}.story{grid-template-columns:1.1fr 1fr;align-items:center}.vgrid{grid-template-columns:repeat(3,1fr)}section{padding:84px 0}}
+</style>
+</head>
+<body>
+<div class="demo" data-i18n="demo"></div>
+<header class="top"><div class="wrap">
+ <a class="logo" href="#top"><i></i>Hẻm Xanh</a>
+ <nav class="links"><a href="#menu" data-i18n="nav_menu"></a><a href="#about" data-i18n="nav_about"></a><a href="#visit" data-i18n="nav_visit"></a></nav>
+ <div class="lang" role="group" aria-label="Language"><button data-l="vi">VI</button><button data-l="en">EN</button><button data-l="ru">RU</button></div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <span class="badge" data-i18n="badge"></span>
+ <h1 data-i18n="h1"></h1>
+ <p data-i18n="hero_p"></p>
+ <div class="btns"><a class="btn p" href="#menu" data-i18n="cta_menu"></a><a class="btn s" href="#visit" data-i18n="cta_visit"></a></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2 data-i18n="why_h"></h2><p class="lead" data-i18n="why_p"></p>
+ <div class="cards">
+  <div class="card"><div class="ic">☕</div><h3 data-i18n="c1_h"></h3><p data-i18n="c1_p"></p></div>
+  <div class="card"><div class="ic">🌿</div><h3 data-i18n="c2_h"></h3><p data-i18n="c2_p"></p></div>
+  <div class="card"><div class="ic">📶</div><h3 data-i18n="c3_h"></h3><p data-i18n="c3_p"></p></div>
+ </div>
+</div></section>
+
+<section class="menu" id="menu"><div class="wrap">
+ <h2 data-i18n="menu_h"></h2><p class="lead" data-i18n="menu_p"></p>
+ <div class="menucols">
+  <div><h3 data-i18n="m_coffee"></h3>
+   <div class="item"><b data-i18n="i1"></b><span class="dots"></span><em>35.000 ₫</em></div>
+   <div class="item"><b data-i18n="i2"></b><span class="dots"></span><em>38.000 ₫</em></div>
+   <div class="item"><b data-i18n="i3"></b><span class="dots"></span><em>42.000 ₫</em></div>
+   <div class="item"><b data-i18n="i4"></b><span class="dots"></span><em>45.000 ₫</em></div>
+  </div>
+  <div><h3 data-i18n="m_other"></h3>
+   <div class="item"><b data-i18n="i5"></b><span class="dots"></span><em>48.000 ₫</em></div>
+   <div class="item"><b data-i18n="i6"></b><span class="dots"></span><em>40.000 ₫</em></div>
+   <div class="item"><b data-i18n="i7"></b><span class="dots"></span><em>25.000 ₫</em></div>
+   <div class="item"><b data-i18n="i8"></b><span class="dots"></span><em>39.000 ₫</em></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="about"><div class="wrap story">
+ <div><h2 data-i18n="about_h"></h2><p class="lead" data-i18n="about_p1"></p><p data-i18n="about_p2" style="color:var(--muted)"></p></div>
+ <div class="card"><h3 data-i18n="hrs_h"></h3><p data-i18n="hrs_p"></p></div>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap">
+ <h2 data-i18n="visit_h"></h2><p class="lead" data-i18n="visit_p"></p>
+ <div class="vgrid">
+  <div class="vbox"><h3 data-i18n="v_addr"></h3><p data-i18n="v_addr_t"></p></div>
+  <div class="vbox"><h3 data-i18n="v_hours"></h3><p data-i18n="v_hours_t"></p></div>
+  <div class="vbox"><h3 data-i18n="v_contact"></h3><p>Zalo / SĐT: <b>0xx xxx xxxx</b><br>Instagram: <b>@hemxanh.demo</b></p></div>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span data-i18n="foot"></span></div></footer>
+<div class="fab"><a href="tel:+84000000000" data-i18n="call"></a></div>
+
+<script>
+const T={
+vi:{demo:"Đây là website mẫu (demo) — tên, địa chỉ và số điện thoại là giả định.",nav_menu:"Thực đơn",nav_about:"Về quán",nav_visit:"Ghé quán",badge:"Rang xay mỗi tuần",h1:"Một góc xanh giữa phố",hero_p:"Cà phê phin đậm vị, trà trái cây và bánh nhà làm. Ngồi lâu cũng được, wifi mạnh, ổ điện đủ.",cta_menu:"Xem thực đơn",cta_visit:"Chỉ đường",why_h:"Vì sao nên ghé",why_p:"Quán nhỏ, nhưng làm kỹ từng ly.",c1_h:"Cà phê rang vừa",c1_p:"Hạt Robusta–Arabica từ Đắk Lắk, rang vừa, pha phin tại quầy.",c2_h:"Không gian xanh",c2_p:"Cây xanh, ghế mây, nắng sớm. Hợp làm việc hoặc hẹn bạn.",c3_h:"Làm việc thoải mái",c3_p:"Wifi nhanh, nhiều ổ cắm, không ai giục bạn gọi thêm.",menu_h:"Thực đơn",menu_p:"Giá đã gồm thuế. Có thể đổi sữa yến mạch (+8.000 ₫).",m_coffee:"Cà phê",m_other:"Trà & bánh",i1:"Cà phê sữa đá",i2:"Bạc xỉu",i3:"Cà phê muối",i4:"Cold brew cam",i5:"Trà đào cam sả",i6:"Trà vải hoa hồng",i7:"Bánh flan caramel",i8:"Bánh mì que pate",about_h:"Về quán",about_p1:"Hẻm Xanh bắt đầu từ một gian nhà nhỏ trong hẻm, với vài chiếc ghế mây và một chiếc phin nhôm.",about_p2:"Chúng tôi chọn nguyên liệu địa phương, pha chế đơn giản và để khách ngồi thoải mái. (Nội dung mẫu — sẽ thay bằng câu chuyện thật của quán.)",hrs_h:"Giờ mở cửa",hrs_p:"Thứ 2 – Chủ nhật: 07:00 – 22:00",visit_h:"Ghé quán",visit_p:"Hẻm 12, đường Hoa Sữa, Quận 1 (địa chỉ mẫu).",v_addr:"Địa chỉ",v_addr_t:"12 Hẻm Hoa Sữa, Quận 1, TP.HCM",v_hours:"Giờ mở cửa",v_hours_t:"07:00 – 22:00 mỗi ngày",v_contact:"Liên hệ",foot:"© Demo · Thiết kế mẫu, hỗ trợ bởi AI và được người kiểm tra. Ảnh do AI tạo.",call:"Gọi quán"},
+en:{demo:"This is a demo website — the name, address and phone number are placeholders.",nav_menu:"Menu",nav_about:"About",nav_visit:"Visit",badge:"Small-batch coffee",h1:"A green corner in the middle of the city",hero_p:"Strong phin-drip coffee, fruit teas and home-baked cakes. Stay as long as you like: fast wifi, plenty of sockets.",cta_menu:"See the menu",cta_visit:"Get directions",why_h:"Why visit",why_p:"A small place that takes care of every cup.",c1_h:"Medium-roast coffee",c1_p:"Robusta–Arabica beans from Dak Lak, medium roast, dripped at the counter.",c2_h:"Green space",c2_p:"Plants, rattan chairs and morning light. Good for work or a catch-up.",c3_h:"Work-friendly",c3_p:"Fast wifi, lots of sockets, and nobody rushes you to order again.",menu_h:"Menu",menu_p:"Prices include tax. Oat milk available (+8,000 ₫).",m_coffee:"Coffee",m_other:"Tea & bites",i1:"Iced milk coffee (cà phê sữa đá)",i2:"Bạc xỉu (milky coffee)",i3:"Salted cream coffee",i4:"Orange cold brew",i5:"Peach lemongrass tea",i6:"Lychee rose tea",i7:"Caramel flan",i8:"Pâté bread stick",about_h:"About us",about_p1:"Hẻm Xanh started in a small house in an alley, with a few rattan chairs and one aluminium phin.",about_p2:"We pick local ingredients, keep the drinks simple and let you sit comfortably. (Sample text — to be replaced with the café's real story.)",hrs_h:"Opening hours",hrs_p:"Monday – Sunday: 07:00 – 22:00",visit_h:"Visit us",visit_p:"Alley 12, Hoa Sua street, District 1 (sample address).",v_addr:"Address",v_addr_t:"12 Hoa Sua Alley, District 1, HCMC",v_hours:"Hours",v_hours_t:"07:00 – 22:00 every day",v_contact:"Contact",foot:"© Demo · Sample design, AI-assisted and human-reviewed. Photo is AI-generated.",call:"Call us"},
+ru:{demo:"Это демонстрационный сайт — название, адрес и телефон условные.",nav_menu:"Меню",nav_about:"О нас",nav_visit:"Как найти",badge:"Свежая обжарка",h1:"Зелёный уголок посреди города",hero_p:"Крепкий кофе через фин, фруктовые чаи и домашняя выпечка. Сидите сколько хочется: быстрый вайфай, много розеток.",cta_menu:"Смотреть меню",cta_visit:"Как добраться",why_h:"Почему к нам",why_p:"Маленькое место, где следят за каждой чашкой.",c1_h:"Средняя обжарка",c1_p:"Робуста и арабика из Дак-Лака, средняя обжарка, заваривается за стойкой.",c2_h:"Зелень и свет",c2_p:"Растения, плетёные кресла, утреннее солнце. Хорошо для работы и встреч.",c3_h:"Удобно работать",c3_p:"Быстрый вайфай, много розеток, никто не торопит заказывать ещё.",menu_h:"Меню",menu_p:"Цены с налогом. Овсяное молоко — за +8 000 ₫.",m_coffee:"Кофе",m_other:"Чай и выпечка",i1:"Кофе со льдом и молоком (ка фе суа да)",i2:"Бак сиу (кофе с молоком)",i3:"Солёный кофе",i4:"Колд брю с апельсином",i5:"Чай с персиком и лемонграссом",i6:"Чай с личи и розой",i7:"Флан с карамелью",i8:"Багет-палочка с паштетом",about_h:"О нас",about_p1:"Hẻm Xanh начался с маленького домика в переулке, нескольких плетёных кресел и одного алюминиевого фина.",about_p2:"Мы берём местные продукты, делаем простые напитки и даём гостям спокойно сидеть. (Пример текста — заменим на реальную историю кофейни.)",hrs_h:"Часы работы",hrs_p:"Пн – вс: 07:00 – 22:00",visit_h:"Как нас найти",visit_p:"Переулок 12, улица Хоа Суа, 1-й район (условный адрес).",v_addr:"Адрес",v_addr_t:"12 Hẻm Hoa Sua, Quận 1, Хошимин",v_hours:"Часы",v_hours_t:"07:00 – 22:00 ежедневно",v_contact:"Контакты",foot:"© Демо · Пример дизайна, сделан с помощью ИИ и проверен человеком. Фото сгенерировано ИИ.",call:"Позвонить"}
+};
+function setLang(l){
+ if(!T[l])l="vi";
+ document.documentElement.lang=l;
+ document.querySelectorAll("[data-i18n]").forEach(e=>{e.textContent=T[l][e.dataset.i18n]??e.textContent});
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+ document.title="Hẻm Xanh Coffee — DEMO";
+ try{localStorage.setItem("lang-hx",l)}catch(e){}
+ if(location.hash.match(/^#(vi|en|ru)$/))history.replaceState(null,"",location.pathname+location.search);
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
+const h=location.hash.slice(1);let saved=null;try{saved=localStorage.getItem("lang-hx")}catch(e){}
+setLang(T[h]?h:(saved||"vi"));
+</script>
+</body>
+</html>
